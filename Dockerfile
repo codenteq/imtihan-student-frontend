@@ -4,9 +4,9 @@ RUN apk add --no-cache libc6-compat
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json* ./
 
-RUN npm ci
+RUN if [ -f package-lock.json ]; then npm ci --legacy-peer-deps; else npm install --legacy-peer-deps; fi
 
 # Rebuild the source code only when needed
 FROM node:20-alpine AS builder
@@ -16,7 +16,7 @@ WORKDIR /app
 COPY . .
 COPY --from=deps /app/node_modules ./node_modules
 
-RUN NEXT_PUBLIC_BACKEND_URL=APP_NEXT_PUBLIC_BACKEND_URL npm run build
+RUN BACKEND_URL=http://localhost:8000 NEXT_PUBLIC_BACKEND_URL=APP_NEXT_PUBLIC_BACKEND_URL npm run build
 
 # Production image, copy all the files and run next
 FROM node:20-alpine AS runner

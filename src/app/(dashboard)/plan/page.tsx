@@ -9,7 +9,7 @@ import {
 import { ReactNode, useEffect, useState } from 'react';
 import { AppDispatch, useDispatch } from '@/store';
 import { setTitle } from '@/store/slices/root';
-import { Button, InfoCard, Label } from '@codenteq/interfeys';
+import { Button, Label } from '@codenteq/interfeys';
 import Link from 'next/link';
 import useSWR from 'swr';
 import { getSubscriptionsAPI, cancelSubscriptionAPI, downloadInvoiceAPI, getAvailablePlansAPI } from '@/services/subscription';
@@ -200,7 +200,7 @@ export default function PlanPage(): ReactNode {
                         Sorularınız mı var?
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                        <InfoCard className="max-w-sm p-6 bg-zinc-50 dark:bg-zinc-950">
+                        <div className="max-w-sm p-6 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded">
                             <p className="mb-5 text-base text-zinc-900 dark:text-zinc-400">
                                 Premium planımı nasıl iptal edebilirim?
                             </p>
@@ -211,9 +211,9 @@ export default function PlanPage(): ReactNode {
                                 Detaylı bilgi
                                 <ArrowTopRightOnSquareIcon className="w-4 h-4 ml-1.5" />
                             </Link>
-                        </InfoCard>
+                        </div>
 
-                        <InfoCard className="max-w-sm p-6 bg-zinc-50 dark:bg-zinc-950">
+                        <div className="max-w-sm p-6 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded">
                             <p className="mb-5 text-base text-zinc-900 dark:text-zinc-400">
                                 Premium planım doğru çalışmıyor. Ne yapmalıyım?
                             </p>
@@ -224,9 +224,9 @@ export default function PlanPage(): ReactNode {
                                 Detaylı bilgi
                                 <ArrowTopRightOnSquareIcon className="w-4 h-4 ml-1.5" />
                             </Link>
-                        </InfoCard>
+                        </div>
 
-                        <InfoCard className="max-w-sm p-6 bg-zinc-50 dark:bg-zinc-950">
+                        <div className="max-w-sm p-6 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded">
                             <p className="mb-5 text-base text-zinc-900 dark:text-zinc-400">
                                 Premium fiyatı neden arttı?
                             </p>
@@ -237,7 +237,7 @@ export default function PlanPage(): ReactNode {
                                 Detaylı bilgi
                                 <ArrowTopRightOnSquareIcon className="w-4 h-4 ml-1.5" />
                             </Link>
-                        </InfoCard>
+                        </div>
                     </div>
                 </div>
             </main>

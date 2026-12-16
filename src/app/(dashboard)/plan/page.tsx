@@ -166,10 +166,10 @@ export default function PlanPage(): ReactNode {
                                         </ul>
                                         <Button
                                             type={'button'}
-                                            label="Abone Ol"
                                             className="w-full justify-center"
-                                            onClick={() => handleSubscribe(plan.referenceCode)}
-                                        />
+                                            onClick={() => handleSubscribe(plan.referenceCode)}>
+                                            Abone Ol
+                                        </Button>
                                     </div>
                                 </div>
                             ))}
@@ -182,16 +182,16 @@ export default function PlanPage(): ReactNode {
                         <Button
                             className="w-full"
                             type={'button'}
-                            label="Faturayı İndir"
-                            onClick={() => handleDownloadInvoice(activeSubscription.id)}
-                        />
+                            onClick={() => handleDownloadInvoice(activeSubscription.id)}>
+                            Faturayı İndir
+                        </Button>
                         <Button
                             className="w-full bg-red-600 hover:bg-red-700 text-white border-none"
                             type={'button'}
-                            label={isCanceling ? 'İptal Ediliyor...' : 'Planı İptal Et'}
                             onClick={handleCancel}
-                            disabled={isCanceling}
-                        />
+                            disabled={isCanceling}>
+                            {isCanceling ? 'İptal Ediliyor...' : 'Planı İptal Et'}
+                        </Button>
                     </div>
                 )}
 

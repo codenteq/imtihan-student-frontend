@@ -5,7 +5,7 @@ import * as yup from 'yup';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import React, { useState } from 'react';
-import { Button, Input, Modal } from '@codenteq/interfeys';
+import { Button, Input, Label, Modal } from '@codenteq/interfeys';
 import { createSubscriptionAPI } from '@/services/subscription';
 import { useSWRConfig } from 'swr';
 
@@ -76,59 +76,89 @@ export default function CheckoutModal({ open, setIsOpen, planReferenceCode }: IC
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <h4 className="font-semibold text-lg mb-2">Ödeme Bilgileri</h4>
                         <div className="flex flex-col gap-4">
-                            <Input
-                                className="w-full"
-                                {...register('card_holder_name')}
-                                type="text"
-                                id="card_holder_name"
-                                label="Kart Üzerindeki İsim"
-                                messages={errors.card_holder_name?.message}
-                            />
-                            <Input
-                                className="w-full"
-                                {...register('card_number')}
-                                type="text"
-                                id="card_number"
-                                label="Kart Numarası"
-                                messages={errors.card_number?.message}
-                            />
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid w-full items-center gap-1.5">
+                                <Label htmlFor="card_holder_name">Kart Üzerindeki İsim</Label>
                                 <Input
                                     className="w-full"
-                                    {...register('expire_month')}
+                                    {...register('card_holder_name')}
                                     type="text"
-                                    id="expire_month"
-                                    label="Ay (AA)"
-                                    placeholder="01"
-                                    messages={errors.expire_month?.message}
+                                    id="card_holder_name"
                                 />
-                                <Input
-                                    className="w-full"
-                                    {...register('expire_year')}
-                                    type="text"
-                                    id="expire_year"
-                                    label="Yıl (YYYY)"
-                                    placeholder="2026"
-                                    messages={errors.expire_year?.message}
-                                />
+                                {errors.card_holder_name?.message && (
+                                    <p className="text-sm text-[#f43f5e]">
+                                        {errors.card_holder_name.message}
+                                    </p>
+                                )}
                             </div>
-                            <Input
-                                className="w-full"
-                                {...register('cvc')}
-                                type="text"
-                                id="cvc"
-                                label="CVC"
-                                messages={errors.cvc?.message}
-                            />
+                            <div className="grid w-full items-center gap-1.5">
+                                <Label htmlFor="card_number">Kart Numarası</Label>
+                                <Input
+                                    className="w-full"
+                                    {...register('card_number')}
+                                    type="text"
+                                    id="card_number"
+                                />
+                                {errors.card_number?.message && (
+                                    <p className="text-sm text-[#f43f5e]">
+                                        {errors.card_number.message}
+                                    </p>
+                                )}
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="grid w-full items-center gap-1.5">
+                                    <Label htmlFor="expire_month">Ay (AA)</Label>
+                                    <Input
+                                        className="w-full"
+                                        {...register('expire_month')}
+                                        type="text"
+                                        id="expire_month"
+                                        placeholder="01"
+                                    />
+                                    {errors.expire_month?.message && (
+                                        <p className="text-sm text-[#f43f5e]">
+                                            {errors.expire_month.message}
+                                        </p>
+                                    )}
+                                </div>
+                                <div className="grid w-full items-center gap-1.5">
+                                    <Label htmlFor="expire_year">Yıl (YYYY)</Label>
+                                    <Input
+                                        className="w-full"
+                                        {...register('expire_year')}
+                                        type="text"
+                                        id="expire_year"
+                                        placeholder="2026"
+                                    />
+                                    {errors.expire_year?.message && (
+                                        <p className="text-sm text-[#f43f5e]">
+                                            {errors.expire_year.message}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                            <div className="grid w-full items-center gap-1.5">
+                                <Label htmlFor="cvc">CVC</Label>
+                                <Input
+                                    className="w-full"
+                                    {...register('cvc')}
+                                    type="text"
+                                    id="cvc"
+                                />
+                                {errors.cvc?.message && (
+                                    <p className="text-sm text-[#f43f5e]">
+                                        {errors.cvc.message}
+                                    </p>
+                                )}
+                            </div>
                         </div>
                         
                         <div className="mt-6 w-full">
                             <Button
                                 className="w-full"
                                 isLoading={isLoading}
-                                type={'submit'}
-                                label={'Ödemeyi Tamamla ve Abone Ol'}
-                            />
+                                type={'submit'}>
+                                Ödemeyi Tamamla ve Abone Ol
+                            </Button>
                         </div>
                     </form>
                 </Modal>
